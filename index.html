@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Abitbol — Product Designer</title>
+<meta name="description" content="Anthony Abitbol, Product Designer basé à Paris. 8 ans d'expérience en B2C et marketplaces.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family: 'Intro';
+    src: url('fonts/Intro-Black.woff') format('woff'),
+         url('fonts/Intro-Black.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  :root{
+    --bg: #FBFAF7;
+    --panel-black: #14170F;
+    --panel-black-text: #F2F1EA;
+    --text: #14170F;
+    --text-muted: #5B6259;
+    --text-dim: #9AA096;
+    --line: #E4E1D8;
+    --accent: #4C7359;
+    --accent-light: #8FBF9C;
+    --accent-soft: #E4EEE6;
+    --max-w: 920px;
+    --font-display: 'Intro', 'Archivo Black', sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+  ::selection{ background: var(--accent); color: #fff; }
+
+  .wrap{
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .availability{
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .availability-dot{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    padding: 64px 0 56px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-main{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: space-between;
+  }
+  .hero-text{ flex: 1; min-width: 0; }
+
+  .avatar{
+    flex-shrink: 0;
+    position: relative;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--panel-black);
+    border: 2px solid var(--accent);
+  }
+  .avatar img{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .avatar .avatar-fallback{
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    color: var(--panel-black-text);
+    font-size: 34px;
+  }
+  @media (min-width: 681px){
+    .avatar{
+      width: clamp(150px, 22vw, 260px);
+      height: clamp(150px, 22vw, 260px);
+    }
+  }
+
+  h1.name{
+    font-family: var(--font-display);
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 0.95;
+    margin: 0 0 16px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+  .role{
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0;
+    margin-bottom: 20px;
+  }
+  .bio{
+    max-width: 560px;
+    color: var(--text-muted);
+    font-size: 17px;
+  }
+  .bio strong{ color: var(--text); font-weight: 600; }
+
+  /* ---------- Section shared ---------- */
+  section{ padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type{ border-bottom: none; }
+  h2.section-title{
+    font-family: var(--font-display);
+    font-size: 22px;
+    text-transform: uppercase;
+    margin: 0 0 32px;
+    letter-spacing: 0.01em;
+  }
+  .section-note{
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: -20px 0 32px;
+  }
+
+  /* ---------- Notion fallback (Selected work, en attendant les cartes codées en dur) ---------- */
+  .notion-fallback{
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+    width: 100%;
+    padding: 64px 32px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--accent-soft);
+  }
+  .notion-fallback p{
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0;
+  }
+  .notion-fallback-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+  }
+  .notion-fallback-btn:hover{ background: var(--accent-light); }
+
+  /* ---------- Experience & Education (shared entry styles) ---------- */
+  .job, .edu{
+    display: flex;
+    gap: 20px;
+    padding: 32px 0;
+    border-top: 1px solid var(--line);
+  }
+  .job:first-of-type, .edu:first-of-type{ border-top: none; padding-top: 0; }
+  .job-logo, .edu-logo{
+    flex-shrink: 0;
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: var(--panel-black);
+    overflow: hidden;
+  }
+  .job-logo img, .edu-logo img{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .job-logo .logo-fallback, .edu-logo .logo-fallback{
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    color: var(--panel-black-text);
+    font-size: 18px;
+  }
+  .job-content, .edu-content{ flex: 1; min-width: 0; }
+  .job-header, .edu-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  /* Le bloc titre peut se réduire et passer à la ligne en interne ;
+     les dates, elles, ne doivent jamais être poussées à la ligne suivante. */
+  .job-header > :first-child, .edu-header > :first-child{ flex: 1 1 auto; min-width: 0; }
+  .job-title, .edu-title{ font-size: 19px; font-weight: 700; margin: 0; }
+  .job-dates, .edu-dates{
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .job-sub, .edu-sub{ color: var(--text-muted); font-size: 14px; margin: 0 0 4px; }
+  .job-location, .edu-location{ font-size: 12px; color: var(--text-muted); margin: 0 0 18px; }
+  .job-location:last-child, .edu-location:last-child{ margin-bottom: 0; }
+  .job ul{ margin:0; padding-left: 18px; display:flex; flex-direction:column; gap:12px; }
+  .job li{ color: var(--text-muted); font-size: 15px; }
+  .job li b, .job li strong{ color: var(--text); }
+  .stat{ color: var(--accent); font-weight: 700; background: var(--accent-soft); padding: 1px 5px; border-radius: 3px; }
+
+  /* ---------- Selected work (empty state, ready for projects) ---------- */
+  .work-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .work-empty{
+    grid-column: 1 / -1;
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .work-empty a{
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .work-empty a:hover{ color: var(--accent-light); }
+  /*
+    Astuce gratuite pour masquer le bandeau titre "Selected Projects" + "Gallery view"
+    généré par embednotionpage : on affiche l'iframe dans une fenêtre plus petite que son
+    contenu réel, et on remonte l'iframe vers le haut (margin-top négatif) pour faire sortir
+    le bandeau du cadre visible. Le nombre magique ci-dessous (--crop-top) est à ajuster :
+    augmente-le si le titre dépasse encore, diminue-le si tu coupes trop haut dans les cartes.
+  */
+  .work-card{
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .work-card:hover{ border-color: var(--accent); }
+  .work-cover{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: var(--panel-black);
+  }
+  .work-body{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .work-card .work-tag{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .work-card .work-title{ font-size: 17px; font-weight: 700; margin: 0; }
+  .work-card .work-desc{ font-size: 14px; color: var(--text-muted); margin: 0; flex: 1; }
+  .work-meta{ font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+  .compare-label{
+    grid-column: 1 / -1;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin: 8px 0 -4px;
+  }
+  .compare-label:first-child{ margin-top: 0; }
+
+  /* ---------- About panel (black band, nod to CV sidebar) ---------- */
+  section#about{
+    background: var(--panel-black);
+    color: var(--panel-black-text);
+    border-bottom: none;
+  }
+  section#about .section-title{ color: var(--panel-black-text); }
+  .meta-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .meta-block h3{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #8FA095;
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  .meta-block ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .meta-block li{ font-size: 15px; }
+
+  /* ---------- Contact (black panel) ---------- */
+  section#contact{
+    background: var(--panel-black);
+    color: var(--panel-black-text);
+    border-bottom: none;
+  }
+  section#contact .section-title{ color: var(--panel-black-text); }
+  .contact-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .contact-item{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid #2A2E24;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+  .contact-item:hover{ border-color: #A9C9A8; }
+  .contact-label{
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #8FA095;
+    font-weight: 600;
+  }
+  .contact-value{ font-size: 16px; font-weight: 600; }
+
+  /* ---------- Footer (black band) ---------- */
+  footer{
+    background: var(--panel-black);
+    color: var(--panel-black-text);
+    padding: 40px 0 48px;
+  }
+  footer .foot-row{ display:flex; justify-content: space-between; align-items:center; flex-wrap: wrap; gap: 12px; }
+  footer .foot-note{ color: #8FA095; font-size: 13px; }
+  footer a{ text-decoration:none; color: var(--panel-black-text); font-weight: 600; }
+  footer a:hover{ color: #A9C9A8; }
+
+  @media (max-width: 680px){
+    .hero-main{ flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+    .contact-grid{ grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap">
+    <div class="hero-main">
+      <div class="hero-text">
+        <h1 class="name">Anthony<br>Abitbol</h1>
+        <p class="role">PRODUCT DESIGNER</p>
+        <p class="bio">
+          Product Designer with <strong>8 years</strong> of experience in B2C and marketplaces.
+          I bring a strong business and data sensibility to design decisions — backed by my
+          background in Economics — and thrive on translating complex problems into intuitive,
+          high‑impact product experiences.<br>I work closely with PMs and engineers, staying close
+          to business goals and improving workflows end‑to‑end.
+        </p>
+        <div class="availability">
+          <span class="availability-dot"></span>
+          Available for work onsite in 🇫🇷 Paris or fully remote
+        </div>
+      </div>
+      <!--
+        Photo : remplace src="photo.jpg" par le nom de ton fichier une fois uploadé
+        à la racine du projet (à côté d'index.html). Le rond s'adapte automatiquement.
+      -->
+      <div class="avatar">
+        <img src="photo.jpg" alt="Anthony Abitbol" onerror="this.style.display='none'; this.parentElement.querySelector('.avatar-fallback').style.display='flex';">
+        <span class="avatar-fallback">AA</span>
+      </div>
+    </div>
+    </div>
+  </header>
+
+  <!-- ===================== SELECTED WORK ===================== -->
+  <!--
+    Comment pour ajout futur de projets :
+    Duplique un .work-card à l'intérieur de .work-grid et remplace le contenu,
+    ou demande à Claude d'en ajouter un à partir d'un texte de description.
+  -->
+  <section id="work">
+    <div class="wrap">
+    <h2 class="section-title">Selected work</h2>
+
+    <!--
+      Grille codée en dur — mise en pause en attendant de prévoir la page complète du site.
+      Prête à être réactivée : il suffit de décommenter le bloc ci-dessous (et de retirer
+      le bloc de fallback Notion plus bas si on bascule dessus définitivement).
+
+      <div class="work-grid">
+        <a class="work-card" href="#">
+          <img class="work-cover" src="work/onboarding-revamp-cover.jpg" alt="Onboarding Revamp — Wilgo">
+          <div class="work-body">
+            <span class="work-tag">Wilgo · Product Design</span>
+            <p class="work-title">Onboarding Revamp</p>
+            <p class="work-desc">Turning onboarding from basic data collection into an aspirational experience, using students' context and social proof to prime them for premium conversion.</p>
+            <p class="work-meta">June 2026</p>
+          </div>
+        </a>
+      </div>
+    -->
+
+    <div class="work-grid">
+      <div class="notion-fallback">
+        <p>This section is still under construction — in the meantime, feel free to click the link below to check out my work on Notion.</p>
+        <a class="notion-fallback-btn" href="https://anthonyabitbol.notion.site/a4b8427bbe8a410799d7631b7b04755f?v=9d241623014f453c8daddd77a52ba3b3" target="_blank" rel="noopener">
+          View my work on Notion →
+        </a>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience">
+    <div class="wrap">
+    <h2 class="section-title">Experience</h2>
+
+    <div class="job">
+      <div class="job-logo">
+        <img src="logos/wilgo.jpg" alt="Wilgo.ai" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex';">
+        <span class="logo-fallback">W</span>
+      </div>
+      <div class="job-content">
+      <div class="job-header">
+        <p class="job-title">Wilgo.ai</p>
+        <span class="job-dates">Apr - Jul 2026</span>
+      </div>
+      <p class="job-sub">Gamified, AI-powered revision app</p>
+      <p class="job-location">Paris, France</p>
+      <ul>
+        <li><strong>Engagement:</strong> Redesigned the post-quiz flow to lead with students' progress and let them jump straight into the next quiz — boosting "Next Quiz" CTA clicks by <span class="stat">34%</span>.</li>
+        <li><strong>Retention:</strong> Redesigned the streak mechanic around a weekly cadence to better match students' learning rhythm and sustain long-term engagement.</li>
+        <li><strong>Activation:</strong> Turned onboarding from basic data collection into an aspirational experience, using students' context and social proof to prime them for premium conversion.</li>
+        <li><strong>Social Growth:</strong> Turned a solo learning experience into a group one, letting students team up with friends to learn together and earn shared rewards.</li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo">
+        <img src="logos/nalo.jpg" alt="Nalo" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex';">
+        <span class="logo-fallback">N</span>
+      </div>
+      <div class="job-content">
+      <div class="job-header">
+        <p class="job-title">Nalo</p>
+        <span class="job-dates">2021 - 2026</span>
+      </div>
+      <p class="job-sub">FinTech offering automated goal-based investment</p>
+      <p class="job-location">Paris, France</p>
+      <ul>
+        <li><strong>Acquisition & Conversion:</strong> Redesigned the lead generation and subscription flows, simplifying navigation and data entry to modernize a legacy, friction-heavy experience.</li>
+        <li><strong>Product Expansion:</strong> Designed a cross-sell experience for complex financial products, generating <span class="stat">€3.7M</span> in new AUM within 4 months.</li>
+        <li><strong>Client Engagement:</strong> Redesigned the legacy customer dashboard, replacing a static reporting view with self-service performance monitoring.</li>
+        <li><strong>Design Leadership:</strong> Maintained and scaled the design system, mentored a junior designer and contributed to a full rebrand of Nalo.</li>
+      </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-logo">
+        <img src="logos/heetch.jpg" alt="Heetch" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex';">
+        <span class="logo-fallback">H</span>
+      </div>
+      <div class="job-content">
+      <div class="job-header">
+        <p class="job-title">Heetch</p>
+        <span class="job-dates">2019 - 2021</span>
+      </div>
+      <p class="job-sub">French ride-hailing app, alternative to Uber</p>
+      <p class="job-location">Paris, France</p>
+      <ul>
+        <li>Redesigned the driver signup flow, replacing a long legacy single-page form with a clear, structured step-by-step experience to improve completion and onboarding efficiency.</li>
+        <li>Launched real-time chat between passengers and drivers, cutting average communication cost per ride by <span class="stat">17%</span> and cancellation rate by <span class="stat">10%</span>.</li>
+      </ul>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education">
+    <div class="wrap">
+    <h2 class="section-title">Education</h2>
+    <div class="edu">
+      <div class="edu-logo">
+        <img src="logos/design-crew.jpg" alt="The Design Crew" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex';">
+        <span class="logo-fallback">DC</span>
+      </div>
+      <div class="edu-content">
+        <div class="edu-header">
+          <p class="edu-title">The Design Crew</p>
+          <span class="edu-dates">2019</span>
+        </div>
+        <p class="edu-sub">Product Design</p>
+        <p class="edu-location">Paris, France</p>
+      </div>
+    </div>
+    <div class="edu">
+      <div class="edu-logo">
+        <img src="logos/ucl.jpg" alt="UCL — University College London" onerror="this.style.display='none'; this.parentElement.querySelector('.logo-fallback').style.display='flex';">
+        <span class="logo-fallback">UCL</span>
+      </div>
+      <div class="edu-content">
+        <div class="edu-header">
+          <p class="edu-title">UCL — University College London</p>
+          <span class="edu-dates">2015 - 2018</span>
+        </div>
+        <p class="edu-sub">Bachelor's Degree in Economics</p>
+        <p class="edu-location">London, UK</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT (black panel) ===================== -->
+  <section id="contact">
+    <div class="wrap">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:anthon.abitbol@gmail.com">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">anthon.abitbol@gmail.com</span>
+      </a>
+      <!-- Remplace le href ci-dessous par ton lien LinkedIn -->
+      <a class="contact-item" href="https://www.linkedin.com/in/anthony-abitbol" target="_blank" rel="noopener">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">Voir mon profil →</span>
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span class="foot-note">© 2026 Anthony Abitbol</span>
+    </div>
+  </footer>
+
+</body>
+</html>
